@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Fiche de recensement{% endblock %}
+{% block content %}
+<section class="card form-card">
+    <h1>Fiche de recensement</h1>
+    <form method="post">
+        <div class="grid">
+            <label>Nom *<input name="nom" required></label>
+            <label>Prénom *<input name="prenom" required></label>
+            <label>Date de naissance *<input type="date" name="date_naissance" required></label>
+            <label>Sexe *
+                <select name="sexe" required>
+                    <option value="">Sélectionner</option>
+                    <option>Masculin</option>
+                    <option>Féminin</option>
+                </select>
+            </label>
+            <label>Téléphone<input type="tel" name="telephone"></label>
+            <label>Quartier *<input name="quartier" required></label>
+            <label class="full">Profession<input name="profession"></label>
+        </div>
+        <button type="submit">Enregistrer</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Recensement de la population de Douala</h1>
+    <p>Contribuez à une meilleure connaissance de la population.</p>
+    <a class="button" href="{{ url_for('recensement') }}">Commencer le recensement</a>
+</section>
+
+<section class="stats">
+    <article><strong>{{ total }}</strong><span>Personnes recensées</span></article>
+    <article><strong>{{ hommes }}</strong><span>Hommes</span></article>
+    <article><strong>{{ femmes }}</strong><span>Femmes</span></article>
+    <article><strong>{{ quartiers|length }}</strong><span>Quartiers</span></article>
+</section>
+
+<section class="card">
+    <h2>Répartition par quartier</h2>
+    {% if quartiers %}
+        <table>
+            <thead><tr><th>Quartier</th><th>Nombre</th></tr></thead>
+            <tbody>
+            {% for quartier, nombre in quartiers %}
+                <tr><td>{{ quartier }}</td><td>{{ nombre }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucune donnée pour le moment.</p>
+    {% endif %}
+</section>
+{% endblock %}

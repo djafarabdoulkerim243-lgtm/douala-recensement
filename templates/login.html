@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Connexion administration{% endblock %}
+{% block content %}
+<section class="card form-card login-card">
+    <h1>Administration</h1>
+    <form method="post">
+        <label>Nom d'utilisateur<input name="username" autocomplete="username" required></label>
+        <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit">Se connecter</button>
+    </form>
+    <p class="hint">Compte initial : <strong>admin / admin123</strong></p>
+</section>
+{% endblock %}
